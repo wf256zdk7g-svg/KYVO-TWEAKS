@@ -1,6 +1,13 @@
 name: Build KYVO Tweaks
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag (example: v1.3)"
+        required: true
+        default: "v1.3"
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -15,3 +22,9 @@ jobs:
         with:
           name: KYVO_Tweaks
           path: dist/KYVO_Tweaks.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.version }}
+          name: KYVO Tweaks ${{ inputs.version }}
+          files: dist/KYVO_Tweaks.exe
+          make_latest: true
